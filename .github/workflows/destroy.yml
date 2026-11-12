@@ -15,14 +15,11 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::63456789012:role/github-actions-devops-status-api
-          aws-region: ${{ env.AWS_REGION }}
+         role-to-assume: arn:aws:iam::639914974934:role/github-actions-devops-status-api
+         aws-region: ${{ env.AWS_REGION }}
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v4
