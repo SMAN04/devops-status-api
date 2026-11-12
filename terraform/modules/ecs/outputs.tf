@@ -1,0 +1,14 @@
+output "cluster_id"{
+    description = "ECS cluser ID"
+    value = aws_ecs_cluster.main.id
+}
+
+output"service_name" {
+    description = "ECS service name"
+    value = aws_ecs_service.app.name
+}
+
+output "task_definition_arn" {
+    description = "ECS task definition ARN"
+    value = aws_ecs_task_definition.app.arn
+}

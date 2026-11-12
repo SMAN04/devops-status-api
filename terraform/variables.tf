@@ -14,3 +14,8 @@ variable "state_bucket_name" {
   description = "S3 bucket used for Terraform remote state"
   type        = string
 }
+
+variable "aws_account_id" {
+  description = "AWS account ID"
+  type        = string
+}

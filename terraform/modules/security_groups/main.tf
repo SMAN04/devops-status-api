@@ -1,7 +1,7 @@
 resource "aws_security_group" "alb" {
-  name        = "devops-status-alb-sg"
-  description = "Secuirty group for Devops Status API ALB"
-  vpc_id      = aws_vpc.main.id
+  name        = "${var.project_name}-alb-sg"
+  description = "Security group for the application load balancer"
+  vpc_id      = var.vpc_id
 
   ingress {
     description = "Allow HTTP traffic from the internet"
@@ -12,7 +12,7 @@ resource "aws_security_group" "alb" {
   }
 
   ingress {
-    description = "Allow HTTPS from the internet"
+    description = "Allow HTTPS traffic from the internet"
     from_port   = 443
     to_port     = 443
     protocol    = "tcp"
@@ -28,15 +28,14 @@ resource "aws_security_group" "alb" {
   }
 
   tags = {
-    Name = "devops-status-alb-sg"
+    Name = "${var.project_name}-alb-sg"
   }
 }
 
 resource "aws_security_group" "ecs" {
-  name        = "devops-status-ecs-sg"
-  description = "secuirty group for DevOps status API ECS tasks"
-  vpc_id      = aws_vpc.main.id
-
+  name        = "${var.project_name}-ecs-sg"
+  description = "Security group for ECS tasks"
+  vpc_id      = var.vpc_id
 
   ingress {
     description     = "Allow traffic from ALB"
@@ -55,7 +54,6 @@ resource "aws_security_group" "ecs" {
   }
 
   tags = {
-    Name = "devops-status-ecs-sg"
+    Name = "${var.project_name}-ecs-sg"
   }
-
 }

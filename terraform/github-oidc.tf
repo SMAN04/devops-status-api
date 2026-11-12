@@ -62,7 +62,7 @@ resource "aws_iam_role_policy" "github_ecr" {
           "ecr:CompleteLayerUpload",
           "ecr:PutImage"
         ]
-        Resource = aws_ecr_repository.app.arn
+        Resource = "arn:aws:ecr:${var.aws_region}:${var.aws_account_id}:repository/devops-status-api"
 
       }
     ]
