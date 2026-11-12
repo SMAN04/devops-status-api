@@ -33,10 +33,7 @@ jobs:
 
             - name: Terraform Plan
               working-directory: terraform
-              run: |
-                terraform plan \
-                  -var "image_tag=${{ github.sha }}" \
-                  -out=tfplan
+              run: terraform plan -out=tfplan -var="image_tag=${{ github.sha }}"
             
             - name: Terraform Apply
               working-directory: terraform

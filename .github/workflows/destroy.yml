@@ -34,8 +34,4 @@ jobs:
 
       - name: Terraform Destroy Plan
         working-directory: terraform
-        run: |
-            terraform plan \
-              -destroy \
-              -out=destroy.tfplan \
-                -var "image_tag=dummy"
+        run: terraform plan -destroy -out=destroy.tfplan -var="image_tag=dummy"
