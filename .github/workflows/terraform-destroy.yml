@@ -1,7 +1,12 @@
-name: Destroy Infrastructure
+name: Terraform Destroy
 
 on:
   workflow_dispatch:
+    inputs:
+      confirmation:
+        description: 'Type "destroy" to confirm destruction of resources'
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -12,13 +17,17 @@ env:
 
 jobs:
   destroy:
+    if: github.ref == 'refs/heads/main' && inputs.confirmation == 'DESTROY'
     runs-on: ubuntu-latest
 
     steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
       - name: Configure AWS credentials
         uses: aws-actions/configure-aws-credentials@v4
         with:
-         role-to-assume: arn:aws:iam::639914974934:role/github-actions-devops-status-api
+         role-to-assume: arn:aws:iam::202738159815:role/github-actions-devops-status-api
          aws-region: ${{ env.AWS_REGION }}
 
       - name: Setup Terraform
@@ -35,3 +44,7 @@ jobs:
       - name: Terraform Destroy Plan
         working-directory: terraform
         run: terraform plan -destroy -out=destroy.tfplan -var="image_tag=dummy"
+        
+      - name: Terraform Destroy
+        working-directory: terraform
+        run: terraform apply destroy.tfplan

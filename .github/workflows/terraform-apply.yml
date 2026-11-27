@@ -1,4 +1,4 @@
-name: Deployment
+name: Terraform Apply
 
 on:
     workflow_dispatch:
@@ -8,20 +8,29 @@ permissions:
 
 env:
     AWS_REGION: eu-north-1
+    ECr_REPOSITORY: devops-status-api
 
 jobs:
-    deploy:
+    apply:
+        if: github.ref == 'refs/heads/main'
         runs-on: ubuntu-latest
-
         steps:
+            - name: Checkout repository
+              uses: actions/checkout@v4
+              
             - name: Configure AWS credentials
               uses: aws-actions/configure-aws-credentials@v4
               with:
-                role-to-assume: arn:aws:iam::639914974934:role/github-actions-devops-status-api
+                role-to-assume: arn:aws:iam::202738159815:role/github-actions-devops-status-api
                 aws-region: ${{ env.AWS_REGION }}
+
+            - name: Verify Docker image exists in ECR
+              run: aws ecr describe-images --repository-name "$ECR_REPOSITORY" --image-ids imageTag=${{ github.sha }}
 
             - name: Setup Terraform
               uses: hashicorp/setup-terraform@v4
+              with:
+                terraform_wrapper: false
 
             - name: Terraform Init
               working-directory: terraform
@@ -37,7 +46,7 @@ jobs:
             
             - name: Terraform Apply
               working-directory: terraform
-              run: terraform apply -auto-approve tfplan
+              run: terraform apply tfplan
             
             - name: Health Check
               working-directory: terraform

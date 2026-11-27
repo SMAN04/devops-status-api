@@ -10,7 +10,7 @@ terraform {
 
   backend "s3" {
 
-    bucket       = "devops-status-api-terraform-state-639914974934"
+    bucket       = "devops-status-api-terraform-state-202738159815"
     key          = "devops-status-api/terraform.tfstate"
     region       = "eu-north-1"
     use_lockfile = true

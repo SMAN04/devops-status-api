@@ -1,7 +1,9 @@
 # Terraform generated files
-**/.terraform/*
+.terraform/
 *.tfstate
 *.tfstate.*
+*.tfplan
+tfplan
 crash.log
 crash.*.log
 
@@ -11,10 +13,8 @@ __pycache__/
 venv/
 .venv/
 
-# Environment/secrets
+# Environment and secrets
 .env
-.env.*,
-
-**/.terraform/*
-*.tfstate
-*.tfstate.*
+.env.*
+*.pem
+*.key
