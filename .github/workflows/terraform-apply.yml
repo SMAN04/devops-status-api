@@ -25,7 +25,7 @@ jobs:
                 aws-region: ${{ env.AWS_REGION }}
 
             - name: Verify Docker image exists in ECR
-              run: aws ecr describe-images --repository-name "$ECR_REPOSITORY" --image-ids imageTag=${{ github.sha }}
+              run: aws ecr describe-images --repository-name "$ECR_REPOSITORY" --image-ids imageTag=${{ github.sha }} --region "$AWS_REGION"
 
             - name: Setup Terraform
               uses: hashicorp/setup-terraform@v4
