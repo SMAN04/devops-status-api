@@ -54,7 +54,7 @@ jobs:
                 # Get the load balancer DNS name from Terraform output
                 ALB_DNS=$(terraform output -raw alb_dns_name)
                 
-                for i in (1..10); do
+                for i in {1..10}; do
                 if curl -f http://$ALB_DNS/health; then
                     echo "Application is healthy."
                     exit 0
