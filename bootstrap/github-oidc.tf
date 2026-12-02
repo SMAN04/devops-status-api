@@ -97,6 +97,7 @@ resource "aws_iam_role_policy" "github_terraform" {
           "iam:CreateRole",
           "iam:GetRole",
           "iam:DeleteRole",
+          "iam:ListInstanceProfilesForRole",
           "iam:UpdateAssumeRolePolicy",
           "iam:AttachRolePolicy",
           "iam:DetachRolePolicy",
