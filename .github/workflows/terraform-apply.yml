@@ -8,7 +8,7 @@ permissions:
 
 env:
     AWS_REGION: eu-north-1
-    ECr_REPOSITORY: devops-status-api
+    ECR_REPOSITORY: devops-status-api
 
 jobs:
     apply:
