@@ -36,6 +36,12 @@ module "ecs" {
   subnet_ids            = module.vpc.private_subnet_ids
   ecs_security_group_id = module.security_groups.ecs_security_group_id
   target_group_arn      = module.alb.target_group_arn
+
+  depends_on = [
+    module.alb,
+    module.vpc,
+    module.iam
+  ]
 }
 
 module "iam" {
