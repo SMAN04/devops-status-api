@@ -41,9 +41,11 @@ resource "aws_iam_role_policy" "github_ecr" {
 
   policy = jsonencode({
     Version = "2012-10-17"
+
     Statement = [
       {
         Effect = "Allow"
+
         Action = [
           "ecr:GetAuthorizationToken"
         ]
@@ -54,6 +56,9 @@ resource "aws_iam_role_policy" "github_ecr" {
         Effect = "Allow"
 
         Action = [
+          "ecr:CreateRepository",
+          "ecr:DescribeRepositories",
+          "ecr:DescribeImages",
           "ecr:BatchCheckLayerAvailability",
           "ecr:GetDownloadUrlForLayer",
           "ecr:BatchGetImage",
@@ -62,8 +67,8 @@ resource "aws_iam_role_policy" "github_ecr" {
           "ecr:CompleteLayerUpload",
           "ecr:PutImage"
         ]
-        Resource = "arn:aws:ecr:${var.aws_region}:${var.aws_account_id}:repository/devops-status-api"
 
+        Resource = "arn:aws:ecr:${var.aws_region}:${var.aws_account_id}:repository/devops-status-api"
       }
     ]
   })
@@ -83,8 +88,7 @@ resource "aws_iam_role_policy" "github_terraform" {
         Action = [
           "ec2:*",
           "ecs:*",
-          "elasticloadbalancing:*",
-          "ecr:*"
+          "elasticloadbalancing:*"
         ]
 
         Resource = "*"
@@ -98,22 +102,46 @@ resource "aws_iam_role_policy" "github_terraform" {
           "iam:GetRole",
           "iam:DeleteRole",
           "iam:ListInstanceProfilesForRole",
-          "iam:UpdateAssumeRolePolicy",
-          "iam:AttachRolePolicy",
-          "iam:DetachRolePolicy",
           "iam:ListAttachedRolePolicies",
           "iam:ListRolePolicies",
-          "iam:GetRolePolicy",
-          "iam:PutRolePolicy",
-          "iam:DeleteRolePolicy",
           "iam:TagRole",
-          "iam:UntagRole",
-          "iam:PassRole",
-          "iam:GetOpenIDConnectProvider",
-          "iam:ListOpenIDConnectProviders"
+          "iam:UntagRole"
         ]
 
-        Resource = "*"
+        Resource = "arn:aws:iam::${var.aws_account_id}:role/devops-status-api-ecs-task-execution-role"
+      },
+
+      {
+        Effect = "Allow"
+
+        Action = [
+          "iam:AttachRolePolicy",
+          "iam:DetachRolePolicy"
+        ]
+
+        Resource = "arn:aws:iam::${var.aws_account_id}:role/devops-status-api-ecs-task-execution-role"
+
+        Condition = {
+          ArnEquals = {
+            "iam:PolicyARN" = "arn:aws:iam::aws:policy/service-role/AmazonECSTaskExecutionRolePolicy"
+          }
+        }
+      },
+
+      {
+        Effect = "Allow"
+
+        Action = [
+          "iam:PassRole"
+        ]
+
+        Resource = "arn:aws:iam::${var.aws_account_id}:role/devops-status-api-ecs-task-execution-role"
+
+        Condition = {
+          StringEquals = {
+            "iam:PassedToService" = "ecs-tasks.amazonaws.com"
+          }
+        }
       },
 
       {
