@@ -40,7 +40,8 @@ module "ecs" {
   depends_on = [
     module.alb,
     module.vpc,
-    module.iam
+    module.iam,
+    module.security_groups
   ]
 }
 
