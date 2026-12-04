@@ -8,27 +8,33 @@ COPY app/requirements.txt .
 RUN python -m venv /opt/venv \
     && /opt/venv/bin/pip install --no-cache-dir -r requirements.txt
 
-    # ---------- Runtime ----------
-    FROM python:3.12-slim AS runtime
 
-    WORKDIR /app
+# ---------- Runtime Stage ----------
+FROM python:3.12-slim AS runtime
 
-    # Create a non-root user
-    RUN useradd --create-home --shell /bin/bash appuser
+WORKDIR /app
 
-    # Copy the virtual environment from the builder
-    COPY --from=builder /opt/venv /opt/venv
+# Update operating system packages
+RUN apt-get update \
+    && apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/*
 
-    # Copy the application
-    COPY app/ .
+# Create a non-root user
+RUN useradd --create-home --shell /bin/bash appuser
 
-    # Use the virtual environment
-    ENV PATH="/opt/venv/bin:$PATH"
+# Copy the virtual environment from the builder
+COPY --from=builder /opt/venv /opt/venv
 
-    # Flask will listen on port 80 inside the container
-    EXPOSE 8080
+# Copy the application
+COPY app/ .
 
-    # Run as a non-root user
-    USER appuser
-    
-    CMD ["python", "app.py"]
+# Use the virtual environment
+ENV PATH="/opt/venv/bin:$PATH"
+
+# Flask listens on port 8080
+EXPOSE 8080
+
+# Run as a non-root user
+USER appuser
+
+CMD ["python", "app.py"]
