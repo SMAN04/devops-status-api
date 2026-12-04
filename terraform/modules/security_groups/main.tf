@@ -67,7 +67,8 @@ resource "aws_vpc_security_group_ingress_rule" "ecs_from_alb" {
 
 
 # ---------- ECS Outbound Rule ----------
-
+# Allow outbound HTTPS through NAT for required AWS services.
+# trivy:ignore:AWS-0104
 resource "aws_vpc_security_group_egress_rule" "ecs_https" {
   security_group_id = aws_security_group.ecs.id
   description       = "Allow HTTPS for AWS service access"
