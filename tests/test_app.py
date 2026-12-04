@@ -14,7 +14,7 @@ def test_health():
     response = client.get("/health")
 
     assert response.status_code == 200
-    assert response.get_json() == {"status": "failed"}
+    assert response.get_json() == {"status": "ok"}
 
 def test_invalid_endpoint():
     client = app.test_client()
